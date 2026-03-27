@@ -1,0 +1,10 @@
+transformers
+sentence-transformers
+streamlit
+google-genai
+chromadb
+python-dotenv
+firecrawl-py
+pinecone
+groq
+pydantic
