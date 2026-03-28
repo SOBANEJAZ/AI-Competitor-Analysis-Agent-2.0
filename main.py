@@ -6,7 +6,7 @@ from groq import Groq
 
 # Local imports
 from keyword_extractor import extract_keywords
-from crawler import crawl_companies_parallel
+from crawler import crawl_and_save_companies_parallel
 from embeddings import build_chunks, embed_chunks
 from pinecone_index import create_index, upsert_chunks, query_index, delete_namespace
 
@@ -99,7 +99,7 @@ async def run_comparison(user_prompt: str) -> str:
     
     # Step 2: Crawl companies in parallel
     print("\n🌐 Step 2: Crawling company websites...")
-    crawl_results = await crawl_companies_parallel([keywords.company_a, keywords.company_b])
+    crawl_results = await crawl_and_save_companies_parallel([keywords.company_a, keywords.company_b])
     
     if len(crawl_results) < 2:
         return "Error: Could not crawl both companies. Please try with different search terms."
