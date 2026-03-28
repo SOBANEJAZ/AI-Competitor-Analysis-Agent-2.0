@@ -88,7 +88,7 @@ async def crawl_url_async(url: str) -> str:
         return await loop.run_in_executor(executor, crawl_url, url)
 
 
-async def crawl_companies_parallel(keywords: list[str]) -> dict[str, dict]:
+async def crawl_and_save_companies_parallel(keywords: list[str]) -> dict[str, dict]:
     """
     Search and crawl multiple companies in parallel.
     
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     # Test async parallel crawling
     async def test():
         keywords = ["Stripe payments", "Square payments"]
-        results = await crawl_companies_parallel(keywords)
+        results = await crawl_and_save_companies_parallel(keywords)
         
         print("\n✅ Results:")
         for kw, data in results.items():

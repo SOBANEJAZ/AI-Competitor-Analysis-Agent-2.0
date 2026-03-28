@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 # Local imports
 try:
     from keyword_extractor import extract_keywords
-    from crawler import crawl_companies_parallel
+    from crawler import crawl_and_save_companies_parallel
     from embeddings import build_chunks, embed_chunks
     from pinecone_index import create_index, upsert_chunks, query_index, delete_namespace
 except ImportError as e:
@@ -82,7 +82,7 @@ Provide a clear, structured comparison:"""
     ]
     
     response = groq_client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-20b",
         messages=messages,
         temperature=0.3,
         max_tokens=1000,
@@ -90,7 +90,7 @@ Provide a clear, structured comparison:"""
     
     return response.choices[0].message.content
 
-async def run_comparison_pipeline(user_prompt):
+async def run_comparison(user_prompt):
     """Run the full comparison pipeline."""
     
     status_container = st.status("🚀 Processing your request...", expanded=True)
@@ -188,7 +188,7 @@ if prompt := st.chat_input("Enter your comparison question..."):
 
     # Generate response
     with st.chat_message("assistant"):
-        response = asyncio.run(run_comparison_pipeline(prompt))
+        response = asyncio.run(run_comparison(prompt))
         if response:
             st.markdown(response)
             st.session_state.messages.append({"role": "assistant", "content": response})
@@ -203,4 +203,5 @@ with st.sidebar:
     - ⚡ **Parallel Crawling**: Fetches multiple sites simultaneously.
     - 🚀 **Groq Inference**: Uses LPU inference engine for near-instant answers.
     - 🧠 **Optimized Vector Search**: Uses Pinecone namespaces for targeted retrieval.
+    
     """)
